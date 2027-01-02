@@ -50,7 +50,13 @@ export function SearchField({
       />
       <div className="absolute right-1.5 flex items-center">
         {value && (
-          <button type="button" aria-label="Clear search" className={iconButton} onClick={onClear}>
+          <button
+            type="button"
+            data-cy="close"
+            aria-label="Clear search"
+            className={iconButton}
+            onClick={onClear}
+          >
             <Close className="size-3.5" />
           </button>
         )}
