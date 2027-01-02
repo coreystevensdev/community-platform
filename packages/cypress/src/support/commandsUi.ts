@@ -70,7 +70,7 @@ declare global {
        * @param label The option to choose
        * @param selector The select's trigger
        **/
-      selectOption(label: string, selector: string): Chainable<void>;
+      pickOption(label: string, selector: string): Chainable<void>;
       openToastLink(label: string): Chainable<void>;
       visitToastLink(label: string): Chainable<void>;
       selectCard(label: string, selector?: string): Chainable<void>;
@@ -149,7 +149,7 @@ Cypress.Commands.add('saveSettingsForm', () => {
 Cypress.Commands.add('setSettingVisitorPolicy', (policyText: string, details?: string) => {
   cy.step('Set Visitor policy');
   cy.get('[data-testid="openToVisitors-switch"]').click({ force: true });
-  cy.selectOption(policyText, '[data-cy="openToVisitors-policy"]');
+  cy.pickOption(policyText, '[data-cy="openToVisitors-policy"]');
   if (details) {
     cy.get('[data-cy="openToVisitors-details"]').clear().type(details).blur({ force: true });
   }
@@ -333,7 +333,7 @@ Cypress.Commands.add('selectTag', (tagName: string, selector = '[data-cy=tag-sel
   cy.get('[data-slot=combobox-content]').should('not.exist');
 });
 
-Cypress.Commands.add('selectOption', (label: string, selector: string) => {
+Cypress.Commands.add('pickOption', (label: string, selector: string) => {
   cy.log('Select option', label);
   cy.get(selector).click();
   cy.contains('[data-slot=select-item]', label).click();
