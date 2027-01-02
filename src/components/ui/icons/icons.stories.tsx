@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import Account from './account.svg?react';
+import Add from './add.svg?react';
 import AddToHomeScreen from './add-to-home-screen.svg?react';
 import Android from './android.svg?react';
 import ArrowFullDown from './arrow-full-down.svg?react';
 import ArrowFullRight from './arrow-full-right.svg?react';
+import ArrowFullUp from './arrow-full-up.svg?react';
 import Check from './check.svg?react';
 import Checklist from './checklist.svg?react';
 import ChevronDown from './chevron-down.svg?react';
@@ -15,10 +17,12 @@ import Comment from './comment.svg?react';
 import Contact from './contact.svg?react';
 import CopyLink from './copy-link.svg?react';
 import Delete from './delete.svg?react';
+import Difficulty from './difficulty.svg?react';
 import Donate from './donate.svg?react';
 import Download from './download.svg?react';
 import Edit from './edit.svg?react';
 import Eye from './eye.svg?react';
+import GpsLocation from './gps-location.svg?react';
 import Image from './image.svg?react';
 import Impact from './impact.svg?react';
 import Information from './information.svg?react';
@@ -41,6 +45,7 @@ import NavContent from './nav-content.svg?react';
 import NavDesignGuide from './nav-design-guide.svg?react';
 import NavEditProfile from './nav-edit-profile.svg?react';
 import NavEmails from './nav-emails.svg?react';
+import NavExport from './nav-export.svg?react';
 import NavGuides from './nav-guides.svg?react';
 import NavHome from './nav-home.svg?react';
 import NavImpact from './nav-impact.svg?react';
@@ -77,13 +82,31 @@ import Sliders from './sliders.svg?react';
 import Smartphone from './smartphone.svg?react';
 import Stamp from './stamp.svg?react';
 import StarActive from './star-active.svg?react';
+import Step from './step.svg?react';
 import Success from './success.svg?react';
 import Thunderbolt from './thunderbolt.svg?react';
 import Update from './update.svg?react';
 import VisitorsAppointment from './visitors-appointment.svg?react';
 import VisitorsClosed from './visitors-closed.svg?react';
 import VisitorsOpen from './visitors-open.svg?react';
+import Upload from './upload.svg?react';
 import Website from './website.svg?react';
+import Email from './email.svg?react';
+import EmailOff from './email-off.svg?react';
+import EmailStack from './email-stack.svg?react';
+import ErrorIcon from './error.svg?react';
+import ExternalUrl from './external-url.svg?react';
+import EyeCrossed from './eye-crossed.svg?react';
+import Megaphone from './megaphone.svg?react';
+import News from './news.svg?react';
+import Profile from './profile.svg?react';
+import Remake from './remake.svg?react';
+import Reply from './reply.svg?react';
+import ReplyOutline from './reply-outline.svg?react';
+import ServiceEmail from './service-email.svg?react';
+import Supporter from './supporter.svg?react';
+import ThunderboltGrey from './thunderbolt-grey.svg?react';
+import Warning from './warning.svg?react';
 
 const icons = {
   Account,
@@ -108,13 +131,19 @@ const icons = {
   StarActive,
   Website,
   Contact,
+  Add,
   ArrowFullDown,
   ArrowFullRight,
+  ArrowFullUp,
   MapGlobe,
   Send,
   NavShare,
   CopyLink,
   Delete,
+  Difficulty,
+  GpsLocation,
+  Step,
+  Upload,
   Stamp,
   Success,
   Donate,
@@ -129,6 +158,22 @@ const icons = {
   VisitorsAppointment,
   VisitorsClosed,
   Impact,
+  Email,
+  EmailOff,
+  EmailStack,
+  Error: ErrorIcon,
+  ExternalUrl,
+  EyeCrossed,
+  Megaphone,
+  News,
+  Profile,
+  Remake,
+  Reply,
+  ReplyOutline,
+  ServiceEmail,
+  Supporter,
+  ThunderboltGrey,
+  Warning,
   NavAcademy,
   NavActivity,
   NavAdmin,
@@ -145,6 +190,7 @@ const icons = {
   NavDesignGuide,
   NavEditProfile,
   NavEmails,
+  NavExport,
   NavGuides,
   NavHome,
   NavImpact,

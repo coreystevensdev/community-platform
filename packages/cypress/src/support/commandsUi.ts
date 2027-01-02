@@ -60,15 +60,19 @@ declare global {
        */
       screenClick(): Chainable<void>;
       /**
-       * Selecting options from the react-select picker can be a bit fiddly
-       * so user helper method to locate select box, type input and pick tag
-       * (if exists) https://github.com/cypress-io/cypress/issues/549
-       * @param tagname This will be typed into the input box and selected from the dropdown list
-       * @param selector Specify the selector of the react-select element
+       * Choose from a list people can search, such as tags or countries
+       * @param tagName This is typed into the input and chosen from the list
+       * @param selector The element around the combobox
        **/
+      selectTag(tagName: string, selector?: string): Chainable<void>;
+      /**
+       * Choose from a short list, such as difficulty or visitor policy
+       * @param label The option to choose
+       * @param selector The select's trigger
+       **/
+      pickOption(label: string, selector: string): Chainable<void>;
       openToastLink(label: string): Chainable<void>;
       visitToastLink(label: string): Chainable<void>;
-      selectTag(tagName: string, selector?: string): Chainable<void>;
       selectCard(label: string, selector?: string): Chainable<void>;
       sendMessage(message: string): Chainable<void>;
       visitWithUsefulVote(path: string): Chainable<void>;
@@ -92,6 +96,8 @@ declare global {
       expectNoBanner(): Chainable<void>;
       clickBanner(): Chainable<void>;
       closeBanner(): Chainable<void>;
+      expectLightboxImage(image: string): Chainable<void>;
+      closeLightbox(): Chainable<void>;
       expectFirstImpactTile(label: string, value: string): Chainable<void>;
       expectCommentsInView(): Chainable<void>;
       sortComments(option: 'Oldest' | 'Newest' | 'Most Useful'): Chainable<void>;
@@ -143,7 +149,7 @@ Cypress.Commands.add('saveSettingsForm', () => {
 Cypress.Commands.add('setSettingVisitorPolicy', (policyText: string, details?: string) => {
   cy.step('Set Visitor policy');
   cy.get('[data-testid="openToVisitors-switch"]').click({ force: true });
-  cy.selectTag(policyText, '[data-cy="openToVisitors-policy"]');
+  cy.pickOption(policyText, '[data-cy="openToVisitors-policy"]');
   if (details) {
     cy.get('[data-cy="openToVisitors-details"]').clear().type(details).blur({ force: true });
   }
@@ -321,9 +327,17 @@ Cypress.Commands.add('visitToastLink', (label: string) => {
 
 Cypress.Commands.add('selectTag', (tagName: string, selector = '[data-cy=tag-select]') => {
   cy.log('Select tag', tagName);
-  cy.get(`${selector} input`).click({ force: true });
-  cy.get(`${selector} input`).type(tagName, { force: true });
-  cy.get(`${selector} .data-cy__menu-list`).contains(tagName).click();
+  cy.get(`${selector} [role=combobox]`).click();
+  cy.get(`${selector} [role=combobox]`).clear().type(tagName);
+  cy.contains('[data-slot=combobox-item]', tagName).click();
+  cy.get('[data-slot=combobox-content]').should('not.exist');
+});
+
+Cypress.Commands.add('pickOption', (label: string, selector: string) => {
+  cy.log('Select option', label);
+  cy.get(selector).click();
+  cy.contains('[data-slot=select-item]', label).click();
+  cy.get(selector).should('contain', label);
 });
 
 Cypress.Commands.add('selectCard', (label: string, selector = '[data-cy=category-select]') => {
@@ -496,6 +510,27 @@ Cypress.Commands.add('closeBanner', () => {
   cy.get('[data-cy=site-banner-close]', { log: false }).click({ log: false });
 });
 
+Cypress.Commands.add('expectLightboxImage', (image: string) => {
+  Cypress.log({ displayName: 'expectLightboxImage', message: `Expect the lightbox to show: ${image}` });
+
+  cy.get('.pswp', { log: false }).should('be.visible').and('have.class', 'pswp--open');
+  cy.get('.pswp', { log: false }).should(($pswp) => {
+    const animated = [$pswp[0], $pswp.find('.pswp__bg')[0]];
+    const finished = animated.some((el) => el && getComputedStyle(el).transitionProperty === 'none');
+    expect(finished, 'lightbox opening animation finished').to.be.true;
+  });
+  cy.get('.pswp__item[aria-hidden=false] img.pswp__img:not(.pswp__img--placeholder)', { log: false })
+    .should('have.attr', 'src')
+    .and('include', image);
+});
+
+Cypress.Commands.add('closeLightbox', () => {
+  Cypress.log({ displayName: 'closeLightbox', message: 'Close the lightbox' });
+
+  cy.get('button[title="Close"]', { log: false }).click({ log: false });
+  cy.get('.pswp', { log: false }).should('not.exist');
+});
+
 Cypress.Commands.add('expectFirstImpactTile', (label: string, value: string) => {
   Cypress.log({ displayName: 'expectFirstImpactTile', message: `Expect the first impact tile: ${label}, ${value}` });
 
@@ -508,8 +543,7 @@ Cypress.Commands.add('expectFirstImpactTile', (label: string, value: string) => 
 Cypress.Commands.add('sortComments', (option) => {
   Cypress.log({ displayName: 'sortComments', message: `Sort comments by: ${option}` });
 
-  cy.get('[data-cy=comment-sort-select] input', { log: false }).click({ force: true, log: false });
-  cy.contains('[data-cy=comment-sort-select] .data-cy__menu-list div', option, { log: false }).click({ log: false });
+  cy.pickOption(option, '[data-cy=comment-sort-select]');
 });
 
 Cypress.Commands.add('expectCommentOrder', (comments: string[]) => {

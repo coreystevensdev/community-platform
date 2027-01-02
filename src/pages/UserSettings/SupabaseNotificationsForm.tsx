@@ -2,9 +2,16 @@ import type { NotificationsPreferencesFormData } from 'oa-shared';
 import { useContext, useState } from 'react';
 import { Field, type FieldRenderProps, Form } from 'react-final-form';
 import { Link } from 'react-router';
-import { Button, Flex } from 'theme-ui';
+import { Flex } from 'theme-ui';
+import { Button } from '@/components/ui/button';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
+import CommentIcon from '@/components/ui/icons/comment.svg?react';
+import EmailIcon from '@/components/ui/icons/email.svg?react';
 import InformationIcon from '@/components/ui/icons/information.svg?react';
+import NewsIcon from '@/components/ui/icons/news.svg?react';
+import ReplyIcon from '@/components/ui/icons/reply.svg?react';
+import ServiceEmailIcon from '@/components/ui/icons/service-email.svg?react';
+import UpdateIcon from '@/components/ui/icons/update.svg?react';
 import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -62,7 +69,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
             <Flex sx={{ flexDirection: 'column' }}>
               <NotificationRow
                 index={rowIndex++}
-                glyph="news"
+                icon={NewsIcon}
                 name="News updates"
                 description="Get notified when news is posted"
                 control={<ContentReachSwitch />}
@@ -71,7 +78,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
 
               <NotificationRow
                 index={rowIndex++}
-                glyph="comment"
+                icon={CommentIcon}
                 name="New comments"
                 description="Top-level comments on your contributions or ones you follow"
                 control={
@@ -85,7 +92,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
 
               <NotificationRow
                 index={rowIndex++}
-                glyph="reply"
+                icon={ReplyIcon}
                 name="New replies"
                 description="Replies to your comments or threads you follow. You can follow or unfollow any thread from its comment options."
                 control={
@@ -99,7 +106,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
 
               <NotificationRow
                 index={rowIndex++}
-                glyph="update"
+                icon={UpdateIcon}
                 name="Research updates"
                 description="Updates on research you follow."
                 control={
@@ -113,7 +120,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
 
               <NotificationRow
                 index={rowIndex++}
-                glyph="service-email"
+                icon={ServiceEmailIcon}
                 name="Service emails"
                 description="Password resets, email confirmations and other account emails"
                 control={
@@ -133,7 +140,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
               {showMessagingSetting && (
                 <NotificationRow
                   index={rowIndex++}
-                  glyph="email"
+                  icon={EmailIcon}
                   name="Receiving messages"
                   description="Through the contact form on your profile"
                   control={
@@ -155,7 +162,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
                 type="submit"
                 form={formId}
                 data-cy="save-notifications-preferences"
-                variant="primary"
+                size="lg"
                 onClick={handleSubmit}
                 disabled={submitting}
               >
@@ -164,6 +171,7 @@ export const SupabaseNotificationsForm = (props: IProps) => {
               <Button
                 data-cy="save-notifications-preferences-unsubscribe"
                 variant="destructive"
+                size="lg"
                 onClick={() => setShowDeleteModal(true)}
                 disabled={submitting}
               >

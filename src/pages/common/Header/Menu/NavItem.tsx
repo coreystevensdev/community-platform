@@ -1,8 +1,8 @@
 import type { Theme } from '@emotion/react';
 import styled from '@emotion/styled';
-import { Icon } from 'oa-components';
 import { Link, useLocation } from 'react-router';
 import type { NavIcon } from 'src/pages/PageList';
+import ChevronDownIcon from '@/components/ui/icons/chevron-down.svg?react';
 
 export type NavVariant = 'desktop' | 'tab';
 
@@ -49,6 +49,9 @@ const itemStyles = ({ theme }: { theme: Theme }) => `
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
     opacity: 1;
   }
+  &.active.branded {
+    background: var(--color-primary-soft);
+  }
 `;
 
 const NavLinkItem = styled(Link)`
@@ -70,6 +73,7 @@ interface IProps {
   active?: boolean;
   dimmed?: boolean;
   compact?: boolean;
+  branded?: boolean;
   showChevron?: boolean;
   expanded?: boolean;
 }
@@ -83,6 +87,7 @@ export const NavItem = ({
   active,
   dimmed,
   compact,
+  branded,
   showChevron,
   expanded,
 }: IProps) => {
@@ -91,7 +96,13 @@ export const NavItem = ({
   const iconSize = isTab ? 32 : 22;
 
   const className =
-    [isTab && 'tab', compact && 'compact', dimmed && 'dimmed', active && 'active']
+    [
+      isTab && 'tab',
+      compact && 'compact',
+      branded && 'branded',
+      dimmed && 'dimmed',
+      active && 'active',
+    ]
       .filter(Boolean)
       .join(' ') || undefined;
 
@@ -99,7 +110,7 @@ export const NavItem = ({
     <>
       <ItemIcon width={iconSize} height={iconSize} aria-hidden="true" />
       <span>{title}</span>
-      {showChevron && <Icon glyph="chevron-down" size={10} />}
+      {showChevron && <ChevronDownIcon aria-hidden="true" className="size-2.5" />}
     </>
   );
 

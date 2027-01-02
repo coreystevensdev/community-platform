@@ -1,10 +1,8 @@
-import { SearchField, Select } from 'oa-components';
 import type { Category, ResearchStatus } from 'oa-shared';
-import { ResearchStatusRecord } from 'oa-shared';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { AuthWrapper } from 'src/common/AuthWrapper';
-import { FieldContainer } from 'src/common/Form/FieldContainer';
+import { OptionSelect } from 'src/common/Form/OptionSelect';
 import { useClickOutside } from 'src/common/hooks/useClickOutside';
 import { UserAction } from 'src/common/UserAction';
 import { CategoryHorizontalList } from 'src/pages/common/Category/CategoryHorizontalList';
@@ -15,11 +13,12 @@ import { MobileSortModal } from 'src/pages/common/Layout/MobileSortModal';
 import { contentLabels } from 'src/pages/common/labels';
 import { TenantContext } from 'src/pages/common/TenantContext';
 import { categoryService } from 'src/services/categoryService';
-import { Button, Flex } from 'theme-ui';
+import { Flex } from 'theme-ui';
 import { useDebouncedCallback } from 'use-debounce';
-import { Button as UiButton } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import SearchIcon from '@/components/ui/icons/search.svg?react';
 import SlidersIcon from '@/components/ui/icons/sliders.svg?react';
+import { SearchField } from '@/components/ui/search-field';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useReturnPath } from '@/hooks/use-return-path';
 import type { ResearchSortOption } from '../ResearchSortOptions';
@@ -180,7 +179,12 @@ export const ResearchFilterHeader = (props: IProps) => {
         <AuthWrapper roleRequired={tenantContext?.createResearchRoles}>
           <Tooltip>
             <TooltipTrigger render={<Link to="/settings" />}>
-              <Button type="button" variant="disabled" data-cy="complete-profile-research">
+              <Button
+                type="button"
+                aria-disabled="true"
+                size="lg"
+                data-cy="complete-profile-research"
+              >
                 {CREATE}
               </Button>
             </TooltipTrigger>
@@ -197,7 +201,7 @@ export const ResearchFilterHeader = (props: IProps) => {
               handleShowDrafts={handleShowDrafts}
             />
             <Link to="/research/create">
-              <Button type="button" variant="primary" data-cy="create">
+              <Button type="button" size="lg" data-cy="create">
                 {CREATE}
               </Button>
             </Link>
@@ -208,7 +212,7 @@ export const ResearchFilterHeader = (props: IProps) => {
         (!createResearchRoles ||
           (Array.isArray(createResearchRoles) && createResearchRoles.length === 0)) && (
           <Link to={signUpPath}>
-            <Button type="button" variant="primary" data-cy="sign-up">
+            <Button type="button" size="lg" data-cy="sign-up">
               {CREATE}
             </Button>
           </Link>
@@ -239,30 +243,32 @@ export const ResearchFilterHeader = (props: IProps) => {
       }}
     >
       <Flex sx={{ width: ['100%', '100%', '220px'] }}>
-        <FieldContainer>
-          <Select
-            options={ResearchSortOptions.toArray(!!q)}
-            placeholder="Sort by"
-            value={sort ? { label: ResearchSortOptions.get(sort), value: sort } : undefined}
-            onChange={(sortBy) => updateFilter(ResearchSearchParams.sort, sortBy.value)}
-          />
-        </FieldContainer>
+        <OptionSelect
+          options={ResearchSortOptions.toArray(!!q)}
+          placeholder="Sort by"
+          aria-label="Sort by"
+          variant="strong"
+          className="w-full"
+          value={sort}
+          onChange={(value) => updateFilter(ResearchSearchParams.sort, value)}
+        />
       </Flex>
 
       <Flex sx={{ width: ['100%', '100%', '160px'] }}>
-        <FieldContainer>
-          <Select
-            options={researchStatusOptions}
-            placeholder="Filter by status"
-            value={status ? { label: ResearchStatusRecord[status], value: status } : undefined}
-            onChange={(status) => updateFilter(ResearchSearchParams.status, status.value)}
-          />
-        </FieldContainer>
+        <OptionSelect
+          options={researchStatusOptions}
+          placeholder="Filter by status"
+          aria-label="Filter by status"
+          variant="strong"
+          className="w-full"
+          value={status}
+          onChange={(value) => updateFilter(ResearchSearchParams.status, value)}
+        />
       </Flex>
 
       <Flex sx={{ width: ['100%', '100%', '200px'] }}>
         <SearchField
-          dataCy="research-search-box"
+          data-cy="research-search-box"
           value={searchString}
           onChange={(value) => {
             setSearchString(value);
@@ -272,7 +278,7 @@ export const ResearchFilterHeader = (props: IProps) => {
             setSearchString('');
             searchValue('');
           }}
-          onClickSearch={() => searchValue(searchString)}
+          onSearch={() => searchValue(searchString)}
         />
       </Flex>
     </Flex>
@@ -296,7 +302,7 @@ export const ResearchFilterHeader = (props: IProps) => {
   const mobileFilteringComponents = (
     <div className="flex items-center gap-1 desktop-nav:hidden">
       <div className="relative">
-        <UiButton
+        <Button
           type="button"
           variant="filter"
           size="icon"
@@ -306,14 +312,14 @@ export const ResearchFilterHeader = (props: IProps) => {
           onClick={handleOpenSortModal}
         >
           <SlidersIcon aria-hidden="true" />
-        </UiButton>
+        </Button>
         {activeFilterCount > 0 && (
           <span className="pointer-events-none absolute -top-1 -right-1 flex size-3.5 items-center justify-center rounded-full bg-destructive text-xs font-bold text-background">
             {activeFilterCount}
           </span>
         )}
       </div>
-      <UiButton
+      <Button
         type="button"
         variant="ghost"
         size="icon"
@@ -322,7 +328,7 @@ export const ResearchFilterHeader = (props: IProps) => {
         onClick={handleToggleSearchOpen}
       >
         <SearchIcon aria-hidden="true" />
-      </UiButton>
+      </Button>
     </div>
   );
 
@@ -331,9 +337,8 @@ export const ResearchFilterHeader = (props: IProps) => {
       <div ref={formRef} style={{ width: '100%' }}>
         <form onSubmit={handleSubmit} style={{ width: '100%' }}>
           <SearchField
-            isExpanded
             autoFocus
-            dataCy="research-search-box"
+            data-cy="research-search-box"
             value={searchString}
             onChange={(value) => {
               setSearchString(value);
@@ -343,7 +348,7 @@ export const ResearchFilterHeader = (props: IProps) => {
               setSearchString('');
               searchValue('');
             }}
-            onClickSearch={() => searchValue(searchString)}
+            onSearch={() => searchValue(searchString)}
             onBack={() => {
               setIsSearchOpen(false);
             }}

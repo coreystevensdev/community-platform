@@ -1,11 +1,11 @@
 import { FormApi } from 'node_modules/final-form/dist';
-import { Button } from 'oa-components';
 import type { QuestionFormData } from 'oa-shared';
 import { useMemo, useState } from 'react';
 import { Field, Form } from 'react-final-form';
 import { useNavigate } from 'react-router';
 import { FormWrapper } from 'src/common/Form/FormWrapper';
 import type { MainFormAction } from 'src/common/Form/types';
+import { UnsavedChangesDialog } from 'src/common/Form/UnsavedChangesDialog';
 import { useToast } from 'src/common/Toast';
 import { logger } from 'src/logger';
 import { CategoryField, TagsField, TitleField } from 'src/pages/common/FormFields';
@@ -19,6 +19,7 @@ import {
 import { fields, headings } from 'src/pages/Question/labels';
 import { questionService } from 'src/services/questionService';
 import { composeValidators, endsWithQuestionMark, minValue, required } from 'src/utils/validators';
+import { Button } from '@/components/ui/button';
 import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { QUESTION_MAX_IMAGES, QUESTION_MIN_TITLE_LENGTH } from '../../constants';
 
@@ -45,6 +46,7 @@ export const QuestionForm = (props: IProps) => {
   const navigate = useNavigate();
   const [isSubmittingDraft, setIsSubmittingDraft] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const id = props?.id || null;
   const isEdit = props.formAction === 'edit';
 
@@ -53,10 +55,12 @@ export const QuestionForm = (props: IProps) => {
       return;
     }
     setShowDeleteModal(false);
+    setIsDeleting(true);
     try {
       await questionService.deleteQuestion(id);
       window.location.assign('/questions');
     } catch (e) {
+      setIsDeleting(false);
       logger.error(e.message || 'Error deleting question');
     }
   };
@@ -125,6 +129,7 @@ export const QuestionForm = (props: IProps) => {
         onSubmit={async (values, form) => await onSubmit(form, values, false)}
         initialValues={initialValues}
         render={({
+          dirty,
           errors,
           handleSubmit,
           hasValidationErrors,
@@ -159,9 +164,10 @@ export const QuestionForm = (props: IProps) => {
                 evt.preventDefault();
               }}
               variant="destructive"
+              size="lg"
               type="submit"
               disabled={submitting || isSubmittingDraft}
-              sx={{ alignSelf: 'stretch', justifyContent: 'center' }}
+              className="self-stretch"
             >
               {buttons.deletion.text}
             </Button>
@@ -180,6 +186,7 @@ export const QuestionForm = (props: IProps) => {
               submitFailed={submitFailed}
               submitting={submitting || isSubmittingDraft}
               hideSubmittingMessage={true}
+              unsavedChangesDialog={<UnsavedChangesDialog hasChanges={dirty && !isDeleting} />}
             >
               <TitleField
                 placeholder={fields.title.placeholder}

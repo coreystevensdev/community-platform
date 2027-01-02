@@ -39,14 +39,14 @@ function AdminOnboardingPage({ members, finished, closed, steps }: AdminOnboardi
           'Segments',
           'Onboarding',
           'Supporters',
-          'Ambassadors',
           'Organisations',
+          'Export',
           'Profile types',
           'Badges',
           'Impact',
         ]}
         page="Onboarding"
-        viewOnlyPages={['Overview', 'Segments', 'Onboarding', 'Supporters', 'Ambassadors']}
+        viewOnlyPages={['Overview', 'Segments', 'Onboarding', 'Supporters']}
       >
         <div className="flex flex-col gap-4">
           <div className="flex max-w-160 flex-col gap-1">

@@ -8,7 +8,7 @@ Configuration for the platform lives in five places. This page lists each variab
 | Fly secrets and `fly-*.toml` | Runtime values for each tenant's app | The app server in production |
 | Build secrets | Values baked into the client bundle at build time | Vite (`VITE_*`) |
 | Supabase vault | Per-tenant secrets, stored as `NAME:tenant-id` | `getSecret()` in `secretsService.server.ts` |
-| Supabase function secrets | Values for the edge functions | `send-email`, `cleanup-pending-uploads` |
+| Supabase function secrets | Values for the edge functions | `send-email`, `resend-webhook`, `cleanup-pending-uploads` |
 
 > **Client vs server.** Anything prefixed `VITE_` ends up in the browser bundle. Never put a secret in a `VITE_` variable.
 
@@ -38,7 +38,7 @@ These are read through `import.meta.env` (see `src/config/config.ts`) and fixed 
 
 | Variable | What it does |
 | --- | --- |
-| `VITE_BRANCH` | `production` or `preview`. `isProductionEnvironment()` checks it to turn on Sentry and the tenant settings caches. Also set in each `fly-*.toml`. |
+| `VITE_BRANCH` | `production` or `preview`. `isProductionEnvironment()` checks it to turn on Sentry and caches such as the tenant settings and the Academy. Also set in each `fly-*.toml`. |
 | `VITE_SENTRY_DSN` | Where Sentry sends errors. Only used when `VITE_BRANCH` is `production`. |
 | `VITE_SITE_VARIANT` | Set to `test-ci` for Cypress runs (in CI and `packages/cypress/.env`). `isTestEnvironment()` checks it. |
 
@@ -61,11 +61,12 @@ Set these as function secrets in Supabase (or in `supabase/.env` locally). See [
 
 | Variable | Used by | What it does |
 | --- | --- | --- |
-| `RESEND_API_KEY` | `send-email` | Sends auth emails. |
+| `RESEND_API_KEY` | `send-email`, `resend-webhook` | Sends auth emails. `resend-webhook` only needs it to create the Resend client. |
+| `RESEND_WEBHOOK_SECRET` | `resend-webhook` | Verifies that requests come from Resend. Use the signing secret Resend shows for the webhook (`whsec_...`). |
 | `SEND_EMAIL_HOOK_SECRET` | `send-email` | Verifies that requests come from the Supabase Auth hook. Use the value Supabase gives you (`v1,whsec_...`). |
 | `SIGN_WEBHOOK_LOCALLY` | `send-email` | `true` locally, so the function signs requests itself. Never set it in production. |
 | `PUBLISHABLE_KEY` | `send-email` | Used to read `tenant_settings` for the email branding. |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | both | Provided by Supabase automatically. |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | all | Provided by Supabase automatically. |
 
 ## CI only
 

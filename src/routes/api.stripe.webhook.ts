@@ -2,6 +2,7 @@ import type { ActionFunctionArgs } from 'react-router';
 import { logger } from 'src/logger';
 import { createSupabaseAdminServerClient } from 'src/repository/supabaseAdmin.server';
 import { notifyMembershipEvent } from 'src/services/membershipNotifier.server';
+import { recordReferralEvent } from 'src/services/referralService.server';
 import { getSecret } from 'src/services/secretsService.server';
 import { StripeAdminService, StripeServiceServer } from 'src/services/stripeService.server';
 import { sendMembershipWelcomeEmail } from 'src/services/welcomeEmailService.server';
@@ -44,17 +45,17 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         const isActive = subscription.status === 'active';
 
         let authId = await stripeService.getAuthIdByStripeCustomerId(customerId, tenantId);
-        if (!authId && isActive) {
+        if (!authId && isActive && tenantId) {
           // Guest checkout: try matching by email and auto-link
-          authId = await stripeService.getAuthIdByStripeCustomerEmail(customerId);
-          if (authId && tenantId) {
+          authId = await stripeService.getUnlinkedAuthIdByStripeCustomerEmail(customerId, tenantId);
+          if (authId) {
             await stripeAdmin.linkCustomerToAuthUser(customerId, authId, tenantId);
           }
         }
         if (!authId) {
           if (isActive) {
             logger.info(
-              `Stripe customer ${customerId} paid for subscription ${subscription.id} but no account matches their email yet. Their badge and membership row are saved when they create or link an account. No action needed.`,
+              `Stripe customer ${customerId} paid for subscription ${subscription.id} but no account without a Stripe customer matches their email yet. Their badge and membership row are saved when they create or link an account. No action needed.`,
             );
           }
           break;
@@ -71,8 +72,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         const customerId = subscription.customer as string;
 
         let authId = await stripeService.getAuthIdByStripeCustomerId(customerId, tenantId);
-        if (!authId) {
-          authId = await stripeService.getAuthIdByStripeCustomerEmail(customerId);
+        if (!authId && tenantId) {
+          authId = await stripeService.getUnlinkedAuthIdByStripeCustomerEmail(customerId, tenantId);
         }
         if (!authId) {
           logger.info(
@@ -123,6 +124,16 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
 
     const siteUrl = new URL(request.url).origin.replace('http:', 'https:');
+
+    try {
+      await recordReferralEvent(event, stripeService, client, tenantId);
+    } catch (error) {
+      const invoice = event.data.object as Stripe.Invoice;
+      logger.error(
+        `Failed to record referral for subscription ${invoice.parent?.subscription_details?.subscription} (invoice ${invoice.id}):`,
+        error,
+      );
+    }
 
     await notifyMembershipEvent(event, stripeService, tenantId, siteUrl);
     await sendMembershipWelcomeEmail(event, stripeService, client, tenantId, siteUrl);

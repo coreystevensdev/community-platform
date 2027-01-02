@@ -1,3 +1,5 @@
+import type { EmailCategory } from './email';
+
 // Row returned by the get_profile_type_counts RPC function
 export interface ProfileTypeCount {
   profile_type_id: number;
@@ -101,12 +103,47 @@ export interface AmbassadorMember {
   created_at: string;
   shares: number;
   visits: number;
+  supporters: number;
 }
 
 export interface AmbassadorStats {
   codes: number;
   shared: number;
   opened: number;
+  supporters: number;
   weekly: AmbassadorWeekTotal[];
   members: AmbassadorMember[];
+}
+
+export interface EmailTotals {
+  delivered: number;
+  opened: number;
+  opens: number;
+  not_arrived: number;
+}
+
+export interface EmailWeekTotal {
+  week_start: string;
+  delivered: number;
+  opened: number;
+}
+
+export interface EmailNewsTotal extends EmailTotals {
+  id: number;
+  title: string;
+  slug: string;
+  sent_at: string;
+}
+
+export interface EmailCategoryTotal extends EmailTotals {
+  category: EmailCategory;
+}
+
+export interface EmailStats {
+  delivered: number;
+  opened: number;
+  not_arrived: number;
+  weekly: EmailWeekTotal[];
+  news: EmailNewsTotal[];
+  categories: EmailCategoryTotal[];
 }

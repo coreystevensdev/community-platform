@@ -1,14 +1,14 @@
-import { Button, FieldInput } from 'oa-components';
 import { useEffect } from 'react';
-import { Form } from 'react-final-form';
+import { Field, Form } from 'react-final-form';
 import type { ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
 import { data, Link, redirect, useActionData, useLoaderData, useNavigate } from 'react-router';
 import celebration from 'src/assets/images/celebration.svg';
-import { PasswordField } from 'src/common/Form/PasswordField';
+import { TextInputField } from 'src/common/Form/TextInput.field';
 import Main from 'src/pages/common/Layout/Main';
 import { createSupabaseServerClient } from 'src/repository/supabase.server';
 import { required } from 'src/utils/validators';
 import { Card, Flex, Heading, Label, Text } from 'theme-ui';
+import { Button } from '@/components/ui/button';
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
@@ -130,38 +130,35 @@ export default function Index() {
 
                           <Flex sx={{ flexDirection: 'column' }}>
                             <Label htmlFor="password">Your new password</Label>
-                            <PasswordField
+                            <Field
                               name="password"
                               type="password"
                               data-cy="password"
-                              component={FieldInput}
+                              component={TextInputField}
                               validate={required}
+                              required
                             />
                           </Flex>
 
                           <Flex sx={{ flexDirection: 'column' }}>
                             <Label htmlFor="passwordRepeat">Repeat your new password</Label>
-                            <PasswordField
+                            <Field
                               name="passwordRepeat"
                               type="password"
                               data-cy="passwordRepeat"
-                              component={FieldInput}
+                              component={TextInputField}
                               validate={required}
+                              required
                             />
                           </Flex>
 
                           <Flex>
                             <Button
-                              large
                               data-cy="submit"
-                              sx={{
-                                borderRadius: 3,
-                                width: '100%',
-                                justifyContent: 'center',
-                              }}
-                              variant="primary"
+                              size="lg"
                               disabled={submitting || invalid}
                               type="submit"
+                              className="w-full"
                             >
                               Update password
                             </Button>

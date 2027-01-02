@@ -1,25 +1,28 @@
-import { Button, Icon } from 'oa-components';
-import type { IGlyphs } from 'oa-components/Icon/types';
 import type { ContentReach, NotificationsPreferences } from 'oa-shared';
 import { contentReachSettings } from 'oa-shared';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useToast } from 'src/common/Toast';
+import type { NavIcon } from 'src/pages/PageList';
 import { emailPreferences as labels } from 'src/pages/SignUp/labels';
 import { notificationsPreferencesService } from 'src/services/notificationsPreferencesService';
 import { Box, Flex, Heading, Radio, Text } from 'theme-ui';
+import { Button } from '@/components/ui/button';
+import EmailIcon from '@/components/ui/icons/email.svg?react';
+import EmailOffIcon from '@/components/ui/icons/email-off.svg?react';
+import EmailStackIcon from '@/components/ui/icons/email-stack.svg?react';
 
 type Choice = Exclude<ContentReach, null>;
 
-const glyphs: Record<Choice, keyof IGlyphs> = {
-  all: 'email-stack',
-  important: 'email',
-  none: 'email-off',
+const icons: Record<Choice, NavIcon> = {
+  all: EmailStackIcon,
+  important: EmailIcon,
+  none: EmailOffIcon,
 };
 
 const options = contentReachSettings.map((setting) => ({
   value: setting.value,
-  glyph: glyphs[setting.value],
+  Icon: icons[setting.value],
   title: setting.preferencesLabel,
   description: setting.description,
 }));
@@ -117,7 +120,7 @@ export const EmailPreferences = ({ onDone, preview = false }: IProps) => {
                   justifyContent: 'center',
                 }}
               >
-                <Icon glyph={option.glyph} size={25} />
+                <option.Icon aria-hidden="true" className="size-6" />
               </Flex>
 
               <Box sx={{ flex: 1 }}>
@@ -143,13 +146,12 @@ export const EmailPreferences = ({ onDone, preview = false }: IProps) => {
       </Flex>
 
       <Button
-        large
         type="button"
         data-cy="email-preferences-submit"
-        variant="primary"
+        size="lg"
         disabled={submitting || loading}
         onClick={onSubmit}
-        sx={{ borderRadius: 2, width: '100%', justifyContent: 'center' }}
+        className="w-full"
       >
         {labels.submit}
       </Button>

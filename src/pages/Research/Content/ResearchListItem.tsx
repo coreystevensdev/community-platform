@@ -1,6 +1,5 @@
 import { formatDistanceToNow } from 'date-fns';
 import { observer } from 'mobx-react';
-import { Icon } from 'oa-components';
 import { type ResearchItem, ResearchStatusRecord } from 'oa-shared';
 import { Link } from 'react-router';
 import { useSubscription } from 'src/stores/Subscription/useSubscription';
@@ -297,12 +296,12 @@ const ResearchListItem = observer(({ item }: IProps) => {
                     }}
                   >
                     <Text color="black" sx={_commonStatisticStyle}>
-                      {usefulDisplayCount}
-                      <Icon glyph="star-active" ml={1} />
+                      {shortFormatNumber(usefulDisplayCount)}
+                      <StarActiveIcon aria-hidden="true" className="ml-1 size-4" />
                     </Text>
                     <Text color="black" sx={_commonStatisticStyle}>
-                      {item.commentCount || 0}
-                      <Icon glyph="comment" ml={1} />
+                      {shortFormatNumber(item.commentCount || 0)}
+                      <CommentIcon aria-hidden="true" className="ml-1 size-4" />
                     </Text>
                   </Box>
                 </Flex>

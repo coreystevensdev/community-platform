@@ -9,15 +9,15 @@ import { loader as questions } from './_.admin.questions';
 import { loader as settings } from './_.admin.settings._index';
 import { loader as supporters } from './_.admin.supporters';
 import { loader as tags } from './_.admin.tags';
-import { loader as users } from './_.admin.users';
+import { loader as users } from './_.admin.users._index';
 
 const routes = [
   { loader: banners, queries: ['banners'], empty: { banner: null } },
   { loader: categories, queries: ['categories'], empty: { categories: [] } },
   {
     loader: news,
-    queries: ['news', 'tags'],
-    empty: { news: [], states: DEFAULT_STATES, page: 1, totalPages: 1, totalCount: 0, unfilteredCount: 0 },
+    queries: ['news', 'tags', 'categories'],
+    empty: { news: [], states: DEFAULT_STATES, categories: [], categoryId: null, page: 1, totalPages: 1, totalCount: 0, unfilteredCount: 0 },
   },
   {
     loader: profileTypes,
@@ -26,8 +26,8 @@ const routes = [
   },
   {
     loader: questions,
-    queries: ['questions'],
-    empty: { questions: [], states: DEFAULT_STATES, page: 1, totalPages: 1, totalCount: 0, unfilteredCount: 0 },
+    queries: ['questions', 'categories'],
+    empty: { questions: [], states: DEFAULT_STATES, categories: [], categoryId: null, page: 1, totalPages: 1, totalCount: 0, unfilteredCount: 0 },
   },
   {
     loader: settings,

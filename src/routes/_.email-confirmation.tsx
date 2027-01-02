@@ -1,9 +1,9 @@
-import { Button, FieldInput } from 'oa-components';
 import { FRIENDLY_MESSAGES } from 'oa-shared';
 import { Field, Form } from 'react-final-form';
 import type { ActionFunctionArgs, LoaderFunctionArgs } from 'react-router';
 import { data, redirect, useActionData, useLoaderData } from 'react-router';
 import emailIllustration from 'src/assets/images/email.svg';
+import { TextInputField } from 'src/common/Form/TextInput.field';
 import Main from 'src/pages/common/Layout/Main';
 import { ORGANISATION_SIGNUP_STEPS } from 'src/pages/SignUp/constants';
 import { createSupabaseServerClient } from 'src/repository/supabase.server';
@@ -14,6 +14,7 @@ import { getSecret } from 'src/services/secretsService.server';
 import { getSiteUrl } from 'src/utils/redirect.server';
 import { required } from 'src/utils/validators';
 import { Card, Flex, Heading, Label, Text } from 'theme-ui';
+import { Button } from '@/components/ui/button';
 import { Stepper } from '@/components/ui/stepper';
 import { TURNSTILE_TEST_SITE_KEY, Turnstile } from '@/components/ui/turnstile';
 
@@ -140,7 +141,7 @@ const ResendLinkForm = ({
         name="email"
         type="email"
         data-cy="email"
-        component={FieldInput}
+        component={TextInputField}
         validate={required}
       />
     </Flex>
@@ -155,14 +156,13 @@ const ResendLinkForm = ({
     </Field>
 
     <Button
-      large
       data-cy="resend"
-      sx={{ borderRadius: 3, width: '100%', justifyContent: 'center' }}
-      variant="primary"
+      size="lg"
       disabled={disabled}
       type="submit"
       name="intent"
       value="resend"
+      className="w-full"
     >
       Send me a new link
     </Button>
@@ -234,16 +234,11 @@ export default function Index() {
                               }}
                             >
                               <Button
-                                large
                                 data-cy="submit"
-                                sx={{
-                                  borderRadius: 3,
-                                  width: '100%',
-                                  justifyContent: 'center',
-                                }}
-                                variant="primary"
+                                size="lg"
                                 disabled={submitting}
                                 type="submit"
+                                className="w-full"
                               >
                                 {loaderData.isOrganisation
                                   ? 'Continue with the application form'

@@ -76,7 +76,7 @@ export function AdminSection({
                             <Tooltip>
                               <TooltipTrigger
                                 render={<span />}
-                                className="ml-auto shrink-0 text-muted-foreground"
+                                className="ml-auto shrink-0 text-muted-foreground group-data-active/menu-button:text-foreground"
                               >
                                 <Eye role="img" aria-label="View only" />
                               </TooltipTrigger>
@@ -136,9 +136,9 @@ const meta = {
   excludeStories: ['AdminSection'],
   args: {
     section: 'Activity',
-    pages: ['Overview', 'Comments', 'Messages', 'Notifications', 'Shares', 'Audit log'],
+    pages: ['Overview', 'Comments', 'Messages', 'Notifications', 'Emails', 'Grow', 'Audit log'],
     page: 'Messages',
-    viewOnlyPages: ['Messages', 'Notifications', 'Shares', 'Audit log'],
+    viewOnlyPages: ['Messages', 'Notifications', 'Emails', 'Grow', 'Audit log'],
     children: <div className="h-40 rounded-card bg-muted" />,
   },
   parameters: {
@@ -160,9 +160,9 @@ export const Default: Story = {};
 export const WaitingForReview: Story = {
   args: {
     section: 'Audience',
-    pages: ['Overview', 'Segments', 'Onboarding', 'Supporters', 'Ambassadors', 'Organisations', 'Profile types'],
+    pages: ['Overview', 'Segments', 'Onboarding', 'Supporters', 'Organisations', 'Export', 'Profile types'],
     page: 'Organisations',
-    viewOnlyPages: ['Overview', 'Segments', 'Onboarding', 'Supporters', 'Ambassadors'],
+    viewOnlyPages: ['Overview', 'Segments', 'Onboarding', 'Supporters'],
     counts: { Organisations: 3 },
   },
 };
