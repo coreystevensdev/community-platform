@@ -543,8 +543,7 @@ Cypress.Commands.add('expectFirstImpactTile', (label: string, value: string) => 
 Cypress.Commands.add('sortComments', (option) => {
   Cypress.log({ displayName: 'sortComments', message: `Sort comments by: ${option}` });
 
-  cy.get('[data-cy=comment-sort-select] input', { log: false }).click({ force: true, log: false });
-  cy.contains('[data-cy=comment-sort-select] .data-cy__menu-list div', option, { log: false }).click({ log: false });
+  cy.pickOption(option, '[data-cy=comment-sort-select]');
 });
 
 Cypress.Commands.add('expectCommentOrder', (comments: string[]) => {
